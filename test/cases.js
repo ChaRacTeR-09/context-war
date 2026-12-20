@@ -207,14 +207,14 @@ export const cases = [
     evidence: ['D1', 'D2'],
   },
   {
-    name: 'newer dated official record beats the older one',
+    name: 'an updated official record beats the older one',
     req: {
       case_id: 'T-15',
       question: 'Does Asha qualify for the Nexa drive?',
       documents: [
         { id: 'D1', text: P_NEXA },
         { id: 'D2', text: 'Official grade card, semester 6, issued 10 Jun 2026: Asha Rao, CGPA 6.9.' },
-        { id: 'D3', text: 'Official grade card, semester 7, issued 05 Dec 2026: Asha Rao, CGPA 7.1.' },
+        { id: 'D3', text: 'Official grade card, semester 7, issued 05 Dec 2026: Asha Rao, updated CGPA 7.1.' },
         { id: 'D4', text: 'Exam cell record: Asha Rao has no active backlogs.' },
       ],
     },
@@ -234,5 +234,20 @@ export const cases = [
     },
     decision: 'eligible',
     evidence: ['D1', 'D2', 'D3'],
+  },
+  {
+    name: 'dated official records that disagree are still a conflict',
+    req: {
+      case_id: 'T-17',
+      question: 'Does Asha qualify for the Nexa drive?',
+      documents: [
+        { id: 'D1', text: P_NEXA },
+        { id: 'D2', text: 'Official transcript, 02 Nov 2026: Asha Rao, CGPA 7.4.' },
+        { id: 'D3', text: 'Exam cell record, 01 Nov 2026: Asha Rao has no active backlogs.' },
+        { id: 'D4', text: 'Registrar record, 06 Nov 2026: Asha Rao has 1 active backlog.' },
+      ],
+    },
+    decision: 'insufficient_info',
+    evidence: ['D1', 'D3', 'D4'],
   },
 ];

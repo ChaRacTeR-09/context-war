@@ -73,7 +73,7 @@ The engine is deterministic: no model calls, no API keys, the same case always g
 5. **Choose the fact for each criterion.**
    - An official correction replaces the record it corrects ("Correction to D3", "corrected from 6.8 to 7.3").
    - Unofficial claims never count.
-   - Official beats neutral; final beats provisional; a newer dated record beats an older one.
+   - Official beats neutral; final beats provisional. Only a correction or update replaces an earlier record; two corrections are ordered by date.
    - Equally authoritative records that disagree in a way that changes the outcome are a **conflict**.
    - A "result pending" notice marks the fact as unknown.
 6. **Decide and cite the smallest proving set.**
@@ -97,7 +97,7 @@ lib/explain.js         turns the trace into the "reasoning" sentence
 lib/handle.js          shared request handling with a safe fallback
 public/index.html      live tester page
 scripts/local-server.js  local dev server (same handler)
-test/                  27 fictional cases + an input-safety test (node --test)
+test/                  28 fictional cases + an input-safety test (node --test)
 examples/cw-001.json   the sample case from the brief
 ```
 

@@ -73,11 +73,13 @@ Each row is a real failure found by the tests, in order.
 | 8 | "the Orbit Labs offer to Asha Rao was revoked" not read | Words between "offer" and "revoked" | Allow a short gap; treat revoked, withdrawn and rescinded offers as no offer |
 | 9 | Provisional CGPA with "result pending" was called eligible | The pending note was ignored when the same record had a number | If the strongest record for a fact is itself marked pending, the fact is unknown |
 
-After these fixes all 28 tests pass (27 fictional cases plus a malformed-input test).
+| 10 | Design review: two official records with different dates were resolved as "newer wins" | That turns a real conflict into a guess whenever records carry dates | Re-read the brief: only an *official correction* replaces an earlier record. Now dates only order two corrections; plain records that disagree are a conflict. Added a dated-conflict test |
+
+After these fixes all 29 tests pass (28 fictional cases plus a malformed-input test).
 
 ## 6. Still open / known limits
 
 - Wording far outside the patterns above (for example a brand-new criterion type) falls back to `insufficient_info` rather than guessing.
-- Two equally official records with *different dates* are treated as "newer wins", not as a conflict.
+- A newer record that does not call itself a correction or update ("updated CGPA", "revised", "corrigendum") is treated as equal to the older one, so a disagreement becomes `insufficient_info`.
 
 *(This log continues below as the deployed version is tested.)*

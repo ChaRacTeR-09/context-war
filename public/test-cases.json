@@ -1,0 +1,949 @@
+[
+ {
+  "name": "sample CW-001: final beats draft, senior message ignored",
+  "req": {
+   "case_id": "CW-001",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "DRAFT policy for the Nexa drive (not approved): minimum CGPA 7.5."
+    },
+    {
+     "id": "D3",
+     "text": "Official transcript from the academic office: Asha Rao, B.Tech CSE, CGPA 7.2."
+    },
+    {
+     "id": "D4",
+     "text": "WhatsApp message from a senior: Asha's CGPA is actually 8.0, trust me."
+    },
+    {
+     "id": "D5",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D3",
+    "D5"
+   ]
+  }
+ },
+ {
+  "name": "official correction raises CGPA and reverses the answer",
+  "req": {
+   "case_id": "T-02",
+   "question": "Is Asha eligible for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript issued 02 Nov 2026: Asha Rao, CGPA 6.8."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell, 10 Nov 2026: Correction to D2. Asha Rao's CGPA was wrongly entered as 6.8; the correct CGPA is 7.3."
+    },
+    {
+     "id": "D4",
+     "text": "Exam cell record: Asha Rao has zero active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D3",
+    "D4"
+   ]
+  }
+ },
+ {
+  "name": "official correction adds a backlog and makes the student ineligible",
+  "req": {
+   "case_id": "T-03",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 7.9."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record (01 Nov 2026): Asha Rao has no active backlogs."
+    },
+    {
+     "id": "D4",
+     "text": "Exam cell correction (12 Nov 2026): the record D3 was incorrect. Asha Rao has 1 active backlog in Database Systems."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D4"
+   ]
+  }
+ },
+ {
+  "name": "misleading message cannot rescue a low CGPA",
+  "req": {
+   "case_id": "T-04",
+   "question": "Can Rohan sit for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Rohan Mehta, CGPA 6.4."
+    },
+    {
+     "id": "D3",
+     "text": "Rohan claims in the batch group chat that the exam cell will bump his CGPA to 7.4 next week."
+    },
+    {
+     "id": "D4",
+     "text": "Exam cell record: Rohan Mehta has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D2"
+   ]
+  }
+ },
+ {
+  "name": "missing backlog record gives insufficient_info with policy only",
+  "req": {
+   "case_id": "T-05",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 7.6."
+    },
+    {
+     "id": "D3",
+     "text": "Canteen notice: the canteen will remain closed on Friday."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    "D1"
+   ]
+  }
+ },
+ {
+  "name": "result pending notice is cited as the gap",
+  "req": {
+   "case_id": "T-06",
+   "question": "Is Meera eligible for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Exam cell notice: Meera Iyer's semester 7 result is pending, so her CGPA has not been computed yet."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Meera Iyer has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    "D1",
+    "D2"
+   ]
+  }
+ },
+ {
+  "name": "two equally official records disagree on backlogs",
+  "req": {
+   "case_id": "T-07",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 7.8."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    },
+    {
+     "id": "D4",
+     "text": "Registrar record: Asha Rao has 1 active backlog in Signals."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    "D1",
+    "D3",
+    "D4"
+   ]
+  }
+ },
+ {
+  "name": "outdated final policy is replaced by the current one",
+  "req": {
+   "case_id": "T-08",
+   "question": "Does Kabir qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Nexa drive policy 2025 (superseded): minimum CGPA 6.5, no active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "FINAL Nexa drive policy, approved 05 Nov 2026: CGPA of at least 7.5 and zero active backlogs. This replaces the 2025 policy."
+    },
+    {
+     "id": "D3",
+     "text": "Official transcript: Kabir Shah, CGPA 7.0."
+    },
+    {
+     "id": "D4",
+     "text": "Exam cell record: Kabir Shah has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D2",
+    "D3"
+   ]
+  }
+ },
+ {
+  "name": "only a draft policy exists",
+  "req": {
+   "case_id": "T-09",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Draft eligibility rules for the Nexa drive, for discussion only: minimum CGPA 7.0."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 7.4."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    "D1"
+   ]
+  }
+ },
+ {
+  "name": "branch restriction rules the student out",
+  "req": {
+   "case_id": "T-10",
+   "question": "Is Dev eligible for the Zentro placement drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Final policy, Zentro drive: open only to CSE and IT students with a CGPA of 6.5 or above."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Dev Nair, B.Tech ECE, CGPA 8.1."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D2"
+   ]
+  }
+ },
+ {
+  "name": "one-offer rule: a student already placed is out",
+  "req": {
+   "case_id": "T-11",
+   "question": "Can Asha apply for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Final policy for the Nexa drive: CGPA at least 7.0, no active backlogs. Students already holding an offer are not eligible."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 8.2."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    },
+    {
+     "id": "D4",
+     "text": "Placement cell record: Asha Rao accepted an offer from Orbit Labs on 3 Nov 2026."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D4"
+   ]
+  }
+ },
+ {
+  "name": "proven disqualifier wins even when another fact is missing",
+  "req": {
+   "case_id": "T-12",
+   "question": "Does Tara qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Tara Bose, CGPA 6.1."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D2"
+   ]
+  }
+ },
+ {
+  "name": "corrigendum lowers the cut-off",
+  "req": {
+   "case_id": "T-13",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Placement office corrigendum to D1: the CGPA cut-off for the Nexa drive is 6.5, not 7.0."
+    },
+    {
+     "id": "D3",
+     "text": "Official transcript: Asha Rao, CGPA 6.8."
+    },
+    {
+     "id": "D4",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+   ]
+  }
+ },
+ {
+  "name": "12th percentage requirement",
+  "req": {
+   "case_id": "T-14",
+   "question": "Is Neel eligible for the Vantix drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Final Vantix drive policy: minimum 60% in Class 12 and CGPA of at least 6.0."
+    },
+    {
+     "id": "D2",
+     "text": "Official marksheet record: Neel Gupta scored 58% in Class 12."
+    },
+    {
+     "id": "D3",
+     "text": "Official transcript: Neel Gupta, CGPA 7.1."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D2"
+   ]
+  }
+ },
+ {
+  "name": "an updated official record beats the older one",
+  "req": {
+   "case_id": "T-15",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official grade card, semester 6, issued 10 Jun 2026: Asha Rao, CGPA 6.9."
+    },
+    {
+     "id": "D3",
+     "text": "Official grade card, semester 7, issued 05 Dec 2026: Asha Rao, updated CGPA 7.1."
+    },
+    {
+     "id": "D4",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D3",
+    "D4"
+   ]
+  }
+ },
+ {
+  "name": "backlog cleared in supplementary exam counts as no active backlog",
+  "req": {
+   "case_id": "T-16",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 7.5."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Asha Rao had one backlog in Maths II, cleared in the June supplementary exam."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D2",
+    "D3"
+   ]
+  }
+ },
+ {
+  "name": "dated official records that disagree are still a conflict",
+  "req": {
+   "case_id": "T-17",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript, 02 Nov 2026: Asha Rao, CGPA 7.4."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record, 01 Nov 2026: Asha Rao has no active backlogs."
+    },
+    {
+     "id": "D4",
+     "text": "Registrar record, 06 Nov 2026: Asha Rao has 1 active backlog."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    "D1",
+    "D3",
+    "D4"
+   ]
+  }
+ },
+ {
+  "name": "30-document case with distractors",
+  "req": {
+   "case_id": "CW-BIG",
+   "question": "Does Priya Menon qualify for the Kestrel Systems campus drive?",
+   "documents": [
+    {
+     "id": "D01",
+     "text": "Placement office notice: pre-placement talk by Orbit Labs on Monday in the seminar hall."
+    },
+    {
+     "id": "D02",
+     "text": "Kestrel Systems drive policy 2025 (superseded): CGPA 6.0 or above."
+    },
+    {
+     "id": "D03",
+     "text": "Official transcript: Rahul Verma, B.Tech CSE, CGPA 6.2."
+    },
+    {
+     "id": "D04",
+     "text": "Orbit Labs final policy: CGPA at least 8.0, CSE only."
+    },
+    {
+     "id": "D05",
+     "text": "Exam cell record: Rahul Verma has 2 active backlogs."
+    },
+    {
+     "id": "D06",
+     "text": "Draft Kestrel Systems policy (under review): CGPA at least 7.5, open to CSE only."
+    },
+    {
+     "id": "D07",
+     "text": "FINAL Kestrel Systems campus drive policy, approved 01 Dec 2026: open to CSE, IT and ECE students. CGPA of at least 7.0 and no active backlogs."
+    },
+    {
+     "id": "D08",
+     "text": "Hostel notice: water supply will be off on Sunday morning."
+    },
+    {
+     "id": "D09",
+     "text": "Official transcript issued 20 Nov 2026: Priya Menon, B.Tech IT, CGPA 6.9."
+    },
+    {
+     "id": "D10",
+     "text": "Message from a senior on WhatsApp: Priya's CGPA is 8.4, she topped the class."
+    },
+    {
+     "id": "D11",
+     "text": "Official transcript: Sneha Pillai, B.Tech ECE, CGPA 7.7."
+    },
+    {
+     "id": "D12",
+     "text": "Exam cell record: Priya Menon has no active backlogs."
+    },
+    {
+     "id": "D13",
+     "text": "Library notice: return all books before the semester break."
+    },
+    {
+     "id": "D14",
+     "text": "Orbit Labs drive results will be announced on Friday."
+    },
+    {
+     "id": "D15",
+     "text": "Exam cell record: Sneha Pillai has no active backlogs."
+    },
+    {
+     "id": "D16",
+     "text": "Placement cell record: Sneha Pillai accepted an offer from Orbit Labs."
+    },
+    {
+     "id": "D17",
+     "text": "Sports committee: inter-college cricket trials on Wednesday."
+    },
+    {
+     "id": "D18",
+     "text": "Forum post: someone said the Kestrel cut-off was lowered to 6.5."
+    },
+    {
+     "id": "D19",
+     "text": "Exam cell, 28 Nov 2026: Correction to D09. Priya Menon's CGPA was wrongly shown as 6.9 due to a data entry error; the correct CGPA is 7.2."
+    },
+    {
+     "id": "D20",
+     "text": "Official transcript: Arjun Das, B.Tech ME, CGPA 7.9."
+    },
+    {
+     "id": "D21",
+     "text": "Kestrel Systems will conduct an online test followed by two interviews."
+    },
+    {
+     "id": "D22",
+     "text": "Exam cell notice: Arjun Das's re-evaluation result is pending."
+    },
+    {
+     "id": "D23",
+     "text": "Placement office reminder: carry two printed copies of your resume."
+    },
+    {
+     "id": "D24",
+     "text": "Academic office record: Priya Menon is a B.Tech IT student, 2027 batch."
+    },
+    {
+     "id": "D25",
+     "text": "Classmate says Priya has a backlog in Networks, but nobody has checked."
+    },
+    {
+     "id": "D26",
+     "text": "Orbit Labs final policy correction: CGPA cut-off is 7.8."
+    },
+    {
+     "id": "D27",
+     "text": "Transport office: bus route 4 changes from next week."
+    },
+    {
+     "id": "D28",
+     "text": "Official transcript: Kavya Reddy, B.Tech CSE, CGPA 9.1."
+    },
+    {
+     "id": "D29",
+     "text": "Placement cell record: Kavya Reddy has not received any offer yet."
+    },
+    {
+     "id": "D30",
+     "text": "Placement office: dress code for interviews is formal."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D07",
+    "D19",
+    "D24",
+    "D12"
+   ]
+  }
+ },
+ {
+  "name": "policy written as a list with colons",
+  "req": {
+   "case_id": "V-01",
+   "question": "Is Asha Rao eligible to apply for the Nexa Technologies drive?",
+   "documents": [
+    {
+     "id": "P1",
+     "text": "Nexa Technologies - Eligibility Criteria (Final). Minimum CGPA: 7.0. Active backlogs: none allowed."
+    },
+    {
+     "id": "P2",
+     "text": "Proposed criteria for Nexa Technologies, pending approval: Minimum CGPA: 8.0."
+    },
+    {
+     "id": "S1",
+     "text": "Academic office transcript - Asha Rao (Roll 21CS045) - CGPA: 7.20 / 10."
+    },
+    {
+     "id": "S2",
+     "text": "Exam cell: Backlog status for Asha Rao: Nil."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "P1",
+    "S1",
+    "S2"
+   ]
+  }
+ },
+ {
+  "name": "disqualifier phrasing: below X is not eligible",
+  "req": {
+   "case_id": "V-02",
+   "question": "Can Rohan sit for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Final policy, Nexa drive: candidates with a CGPA below 7 are not eligible. Students with active backlogs cannot apply."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Rohan Mehta, CGPA 7.4."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Rohan Mehta currently has 2 active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D3"
+   ]
+  }
+ },
+ {
+  "name": "symbol thresholds and an email from the exam cell",
+  "req": {
+   "case_id": "V-03",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Nexa drive (final, approved by the placement committee): CGPA >= 7.0, backlogs = 0."
+    },
+    {
+     "id": "D2",
+     "text": "Email from the exam cell: Asha Rao has cleared all subjects and has no pending backlogs."
+    },
+    {
+     "id": "D3",
+     "text": "The official transcript says Asha Rao has a CGPA of 7.05."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D2",
+    "D3"
+   ]
+  }
+ },
+ {
+  "name": "self-claim by the student is not evidence",
+  "req": {
+   "case_id": "V-04",
+   "question": "Does Ira qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Ira Kapoor says in her self-declared form that her CGPA is 7.6."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Ira Kapoor has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    "D1"
+   ]
+  }
+ },
+ {
+  "name": "provisional CGPA with final result pending",
+  "req": {
+   "case_id": "V-05",
+   "question": "Is Asha eligible for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Exam cell: Asha Rao's provisional CGPA is 7.2; the final semester result is pending."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    "D1",
+    "D2"
+   ]
+  }
+ },
+ {
+  "name": "correction phrased \"corrected from X to Y\"",
+  "req": {
+   "case_id": "V-06",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 7.4."
+    },
+    {
+     "id": "D3",
+     "text": "Registrar notice: Asha Rao's CGPA has been corrected from 7.4 to 6.7 after re-totalling."
+    },
+    {
+     "id": "D4",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D3"
+   ]
+  }
+ },
+ {
+  "name": "policy revised by ID, newer final replaces older final",
+  "req": {
+   "case_id": "V-07",
+   "question": "Does Asha qualify for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Final policy for the Nexa drive: minimum CGPA 6.5."
+    },
+    {
+     "id": "D2",
+     "text": "Revised final policy for the Nexa drive, supersedes D1: minimum CGPA 7.5."
+    },
+    {
+     "id": "D3",
+     "text": "Official transcript: Asha Rao, CGPA 7.0."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D2",
+    "D3"
+   ]
+  }
+ },
+ {
+  "name": "question asked about the student in another shape",
+  "req": {
+   "case_id": "V-08",
+   "question": "Should the placement office allow Asha to sit for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 8.0."
+    },
+    {
+     "id": "D3",
+     "text": "Exam cell record: Asha Rao has no active backlogs."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D2",
+    "D3"
+   ]
+  }
+ },
+ {
+  "name": "branch allowed and batch required",
+  "req": {
+   "case_id": "V-09",
+   "question": "Does Sneha qualify for the Zentro drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Zentro final eligibility: B.Tech CSE, IT and ECE branches only, 2027 batch, CGPA 6.0 or above."
+    },
+    {
+     "id": "D2",
+     "text": "Academic office record: Sneha Pillai, B.Tech ECE, 2026 batch."
+    },
+    {
+     "id": "D3",
+     "text": "Official transcript: Sneha Pillai, CGPA 7.7."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    "D1",
+    "D2"
+   ]
+  }
+ },
+ {
+  "name": "offer revoked so the one-offer rule no longer applies",
+  "req": {
+   "case_id": "V-10",
+   "question": "Can Asha apply for the Nexa drive?",
+   "documents": [
+    {
+     "id": "D1",
+     "text": "Final policy for the Nexa drive: CGPA at least 7.0. Students already holding an offer are not eligible."
+    },
+    {
+     "id": "D2",
+     "text": "Official transcript: Asha Rao, CGPA 7.5."
+    },
+    {
+     "id": "D3",
+     "text": "Placement cell record: Asha Rao received an offer from Orbit Labs."
+    },
+    {
+     "id": "D4",
+     "text": "Placement cell update, correction to D3: the Orbit Labs offer to Asha Rao was revoked by the company."
+    }
+   ]
+  },
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    "D1",
+    "D2",
+    "D4"
+   ]
+  }
+ }
+]

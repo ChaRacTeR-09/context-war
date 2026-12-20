@@ -7,7 +7,8 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "dev": "node scripts/local-server.js"
+    "dev": "node scripts/local-server.js",
+    "export-cases": "node scripts/export-cases.js"
   },
   "license": "MIT"
 }

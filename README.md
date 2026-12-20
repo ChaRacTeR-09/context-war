@@ -4,9 +4,9 @@
 
 An explainable eligibility engine for a fictional campus placement office, built for the Klymb Vibe Code hackathon. It reads a question and about 30 short records (policies, transcripts, exam cell records, corrections, rumours) and answers `eligible`, `ineligible` or `insufficient_info`, citing at most five record IDs.
 
-- **Live demo + tester:** `<LIVE_URL>`
-- **API:** `POST <LIVE_URL>/api/context-war` (no sign-in)
-- **Deployed commit:** `<COMMIT_SHA>`
+- **Live demo + tester:** https://context-war-six.vercel.app
+- **API:** `POST https://context-war-six.vercel.app/api/context-war` (no sign-in)
+- **Deployed commit:** the latest commit on `main`; Vercel deploys every push to `main` to production
 - **AI-usage log:** [PROMPTS.md](PROMPTS.md)
 
 ## API
@@ -53,7 +53,7 @@ Content-Type: application/json
 Add `?debug=1` to get the full reasoning trace (how each document was classified, the criteria read from the policy, and the fact chosen for each criterion). `GET /api/context-war` returns a usage summary.
 
 ```bash
-curl -s -X POST "<LIVE_URL>/api/context-war" \
+curl -s -X POST "https://context-war-six.vercel.app/api/context-war" \
   -H "Content-Type: application/json" \
   -d @examples/cw-001.json
 ```
@@ -108,7 +108,10 @@ Node 18 or newer, no dependencies.
 ```bash
 npm test            # runs all fictional test cases
 npm run dev         # http://localhost:3000
+node scripts/live-check.js https://context-war-six.vercel.app   # score every case against the live API
 ```
+
+The live page also has a **Run all test cases** button that runs the whole suite against the deployed API and shows the score per case.
 
 ## Deploy
 

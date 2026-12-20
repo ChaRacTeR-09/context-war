@@ -32,3 +32,9 @@ test('bad input still returns a valid shape', () => {
   assert.equal(res2.decision, 'insufficient_info');
   assert.deepEqual(res2.evidence, ['A1']);
 });
+
+test('public/test-cases.json is in sync with the test modules', async () => {
+  const fs = await import('node:fs');
+  const pub = JSON.parse(fs.readFileSync(new URL('../public/test-cases.json', import.meta.url), 'utf8'));
+  assert.equal(pub.length, [...cases, bigCase, ...variants].length);
+});

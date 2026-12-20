@@ -39,6 +39,10 @@
   .doc.cited { border-color:var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
   .doc.over { opacity:.55; text-decoration: line-through; }
   .muted { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  td.num { font-variant-numeric: tabular-nums; text-align:right; }
   pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; font-size:12px; overflow:auto; }
   .rules { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:10px; margin:0 0 20px; }
   .rule { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:13.5px; }
@@ -75,6 +79,13 @@
       <div id="out"><p class="muted">Pick an example or paste a case, then press Run case.</p></div>
     </section>
   </div>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Full test suite</h2>
+    <p class="muted" style="margin-top:0">Runs every fictional test case against this live API and scores it with the published formula (40 for the decision, 120 × matching IDs ÷ (sent + expected) for evidence).</p>
+    <div class="row" style="margin-top:0"><button class="primary" id="suite">Run all test cases</button><span id="suiteSum" class="muted"></span></div>
+    <div id="suiteOut" style="margin-top:12px"></div>
+  </section>
 
   <p class="muted" style="margin-top:24px">All names, companies and records on this page are fictional. The engine is deterministic: the same case always gets the same answer. Add <code>?debug=1</code> to the API URL to see the full reasoning trace.</p>
 </main>
@@ -126,6 +137,22 @@ async function run() {
     <p class="muted" style="margin:14px 0 6px">Scored fields</p>
     <pre>${esc(JSON.stringify(clean, null, 2))}</pre>`;
 }
+$('#suite').onclick = async () => {
+  const list = await (await fetch('/test-cases.json')).json();
+  let total = 0; const rows = [];
+  $('#suiteSum').textContent = `Running ${list.length} cases…`;
+  for (const c of list) {
+    const t0 = performance.now();
+    const j = await (await fetch('/api/context-war', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c.req) })).json();
+    const ms = Math.round(performance.now() - t0);
+    const match = j.evidence.filter((id) => c.expected.evidence.includes(id)).length;
+    const score = (j.decision === c.expected.decision ? 40 : 0) + Math.min(60, (120 * match) / (j.evidence.length + c.expected.evidence.length));
+    total += score;
+    rows.push(`<tr><td>${esc(c.req.case_id)}</td><td>${esc(c.name)}</td><td><span class="badge ${j.decision}" style="font-size:12px;padding:2px 8px">${j.decision}</span></td><td>${esc(j.evidence.join(', '))}</td><td class="num">${Math.round(score)}</td><td class="num">${ms} ms</td></tr>`);
+  }
+  $('#suiteSum').textContent = `Average score ${(total / list.length).toFixed(1)} / 100 over ${list.length} cases`;
+  $('#suiteOut').innerHTML = `<table><thead><tr><th>Case</th><th>What it checks</th><th>Decision</th><th>Evidence</th><th>Score</th><th>Time</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+};
 load(0);
 </script>
 </body>

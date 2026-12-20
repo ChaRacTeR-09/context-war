@@ -79,7 +79,9 @@
   tr:last-child td { border-bottom:none; }
 
   .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .two > * { min-width:0; }
   @media (max-width:860px) { .two { grid-template-columns:1fr; } }
+  section, header { scroll-margin-top:64px; }
   pre { margin:0; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:14px; font:12.5px/1.5 var(--mono); overflow:auto; white-space:pre; }
   .endpoint { display:flex; align-items:center; gap:10px; font:600 14px var(--mono); margin-bottom:14px; flex-wrap:wrap; }
   .verb { background:var(--accent); color:#fff; padding:3px 9px; border-radius:6px; font-size:12px; }
@@ -187,11 +189,11 @@
   "case_id": "CW-001",
   "question": "Does Asha qualify for the Nexa drive?",
   "documents": [
-    { "id": "D1", "text": "FINAL policy … CGPA of at least 7.0 and zero active backlogs." },
-    { "id": "D2", "text": "DRAFT policy … minimum CGPA 7.5." },
-    { "id": "D3", "text": "Official transcript … Asha Rao, CGPA 7.2." },
-    { "id": "D4", "text": "WhatsApp message from a senior: CGPA is 8.0." },
-    { "id": "D5", "text": "Exam cell record: no active backlogs." }
+    { "id": "D1", "text": "FINAL policy: CGPA >= 7.0, no backlogs" },
+    { "id": "D2", "text": "DRAFT policy: minimum CGPA 7.5" },
+    { "id": "D3", "text": "Transcript: Asha Rao, CGPA 7.2" },
+    { "id": "D4", "text": "Senior on WhatsApp: CGPA is 8.0" },
+    { "id": "D5", "text": "Exam cell: no active backlogs" }
   ]
 }</pre>
         </div>
@@ -201,8 +203,9 @@
   "case_id": "CW-001",
   "decision": "eligible",
   "evidence": ["D1", "D3", "D5"],
-  "reasoning": "Controlling policy: D1. CGPA >= 7: met (D3).
-                active backlogs &lt;= 0: met (D5)."
+  "reasoning": "Controlling policy: D1.
+    CGPA >= 7: met (D3).
+    active backlogs &lt;= 0: met (D5)."
 }</pre>
           <p class="label" style="margin-top:14px">Why</p>
           <p class="muted" style="margin:0">D2 is only a draft, and D4 is hearsay, so neither counts. D1 sets the bar, D3 proves the CGPA and D5 proves no backlogs.</p>

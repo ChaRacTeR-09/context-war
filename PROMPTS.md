@@ -75,6 +75,9 @@ Each row is a real failure found by the tests, in order.
 
 | 10 | Design review: two official records with different dates were resolved as "newer wins" | That turns a real conflict into a guess whenever records carry dates | Re-read the brief: only an *official correction* replaces an earlier record. Now dates only order two corrections; plain records that disagree are a conflict. Added a dated-conflict test |
 
+| 11 | "eligible for Nexa's drive" did not match any policy | The possessive `'s` stayed in the company name | Strip `'s`; if no "X drive" phrase, take the first capitalised word that is not the student |
+| 12 | Records that name the student only by roll number were skipped | The question gave only a name | When a record gives both name and roll number, use the roll number to find the student's other records |
+
 After these fixes all 29 tests pass (28 fictional cases plus a malformed-input test).
 
 ## 6. Still open / known limits

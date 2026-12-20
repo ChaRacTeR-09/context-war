@@ -1,0 +1,13 @@
+{
+  "name": "context-war",
+  "version": "1.0.0",
+  "description": "Context War: an explainable eligibility engine for a fictional campus placement office. POST /api/context-war.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "node scripts/local-server.js"
+  },
+  "license": "MIT"
+}

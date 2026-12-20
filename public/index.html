@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context War · Placement eligibility API</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1c1c1a; --muted:#6b6b66; --line:#e4e3de; --accent:#2f5bea;
+          --ok:#13795b; --okbg:#e6f4ee; --bad:#b4232c; --badbg:#fbe9ea; --warn:#8a5a00; --warnbg:#fdf3dc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141413; --card:#1d1d1b; --ink:#ecebe6; --muted:#a3a29b; --line:#33322e; --accent:#7d9bff;
+            --ok:#5fd3a5; --okbg:#173328; --bad:#ff8a8f; --badbg:#3a1c1e; --warn:#f4c45f; --warnbg:#3a2f14; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .card h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 12px; }
+  textarea { width:100%; min-height:420px; font:12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--ink);
+             background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; resize:vertical; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:8px 14px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button:hover { filter:brightness(0.97); }
+  .badge { display:inline-block; font-weight:700; padding:6px 12px; border-radius:999px; font-size:15px; }
+  .eligible { color:var(--ok); background:var(--okbg); }
+  .ineligible { color:var(--bad); background:var(--badbg); }
+  .insufficient_info { color:var(--warn); background:var(--warnbg); }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
+  .chip { font:600 12.5px ui-monospace, Menlo, monospace; border:1px solid var(--accent); color:var(--accent); padding:3px 9px; border-radius:6px; }
+  .reason { color:var(--ink); margin:8px 0 14px; }
+  .docs { display:flex; flex-direction:column; gap:6px; max-height:360px; overflow:auto; }
+  .doc { font-size:13px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  .doc b { font-family: ui-monospace, Menlo, monospace; margin-right:6px; }
+  .doc.cited { border-color:var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .doc.over { opacity:.55; text-decoration: line-through; }
+  .muted { color:var(--muted); font-size:13px; }
+  pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; font-size:12px; overflow:auto; }
+  .rules { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:10px; margin:0 0 20px; }
+  .rule { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:13.5px; }
+  .rule strong { display:block; margin-bottom:2px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Context War</h1>
+  <p class="sub">An explainable eligibility engine for a fictional campus placement office. Send <code>POST /api/context-war</code> with a question and about 30 short records; it answers <b>eligible</b>, <b>ineligible</b> or <b>insufficient_info</b> and cites at most five record IDs.</p>
+
+  <div class="rules">
+    <div class="rule"><strong>Final beats draft</strong>A draft or superseded policy never sets the bar. A corrigendum changes only the criterion it names.</div>
+    <div class="rule"><strong>Correction beats the old record</strong>An official correction replaces the record it corrects. Rumours and self-claims carry no weight.</div>
+    <div class="rule"><strong>One disqualifier is enough</strong>A proven failed requirement rules the student out, even if other facts are missing.</div>
+    <div class="rule"><strong>Gaps and ties are flagged</strong>Missing results, pending notices, or equally official records that disagree give insufficient_info.</div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Request</h2>
+      <textarea id="req" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="primary" id="run">Run case</button>
+        <button data-ex="0">Sample</button>
+        <button data-ex="1">Correction</button>
+        <button data-ex="2">Conflict</button>
+        <button data-ex="3">Result pending</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Response</h2>
+      <div id="out"><p class="muted">Pick an example or paste a case, then press Run case.</p></div>
+    </section>
+  </div>
+
+  <p class="muted" style="margin-top:24px">All names, companies and records on this page are fictional. The engine is deterministic: the same case always gets the same answer. Add <code>?debug=1</code> to the API URL to see the full reasoning trace.</p>
+</main>
+<script>
+const P = 'FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs.';
+const EX = [
+  { case_id: 'CW-001', question: 'Does Asha qualify for the Nexa drive?', documents: [
+    { id: 'D1', text: P },
+    { id: 'D2', text: 'DRAFT policy for the Nexa drive (not approved): minimum CGPA 7.5.' },
+    { id: 'D3', text: 'Official transcript from the academic office: Asha Rao, B.Tech CSE, CGPA 7.2.' },
+    { id: 'D4', text: "WhatsApp message from a senior: Asha's CGPA is actually 8.0, trust me." },
+    { id: 'D5', text: 'Exam cell record: Asha Rao has no active backlogs.' } ] },
+  { case_id: 'DEMO-2', question: 'Is Asha eligible for the Nexa drive?', documents: [
+    { id: 'D1', text: P },
+    { id: 'D2', text: 'Official transcript: Asha Rao, CGPA 7.9.' },
+    { id: 'D3', text: 'Exam cell record (01 Nov 2026): Asha Rao has no active backlogs.' },
+    { id: 'D4', text: 'Exam cell correction (12 Nov 2026): the record D3 was incorrect. Asha Rao has 1 active backlog in Database Systems.' } ] },
+  { case_id: 'DEMO-3', question: 'Does Asha qualify for the Nexa drive?', documents: [
+    { id: 'D1', text: P },
+    { id: 'D2', text: 'Official transcript: Asha Rao, CGPA 7.8.' },
+    { id: 'D3', text: 'Exam cell record: Asha Rao has no active backlogs.' },
+    { id: 'D4', text: 'Registrar record: Asha Rao has 1 active backlog in Signals.' } ] },
+  { case_id: 'DEMO-4', question: 'Is Meera eligible for the Nexa drive?', documents: [
+    { id: 'D1', text: P },
+    { id: 'D2', text: "Exam cell notice: Meera Iyer's semester 7 result is pending, so her CGPA has not been computed yet." },
+    { id: 'D3', text: 'Exam cell record: Meera Iyer has no active backlogs.' } ] },
+];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function load(i) { $('#req').value = JSON.stringify(EX[i], null, 2); run(); }
+document.querySelectorAll('[data-ex]').forEach((b) => b.onclick = () => load(+b.dataset.ex));
+$('#run').onclick = run;
+async function run() {
+  let body;
+  try { body = JSON.parse($('#req').value); } catch (e) { $('#out').innerHTML = `<p class="ineligible badge">Invalid JSON</p><p class="muted">${esc(e.message)}</p>`; return; }
+  $('#out').innerHTML = '<p class="muted">Running…</p>';
+  const t0 = performance.now();
+  const r = await fetch('/api/context-war?debug=1', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  const ms = Math.round(performance.now() - t0);
+  const over = new Set(j.trace?.superseded || []);
+  const docs = (body.documents || []).map((d) => `<div class="doc ${j.evidence.includes(String(d.id)) ? 'cited' : ''} ${over.has(String(d.id)) ? 'over' : ''}"><b>${esc(d.id)}</b>${esc(d.text)}</div>`).join('');
+  const clean = { case_id: j.case_id, decision: j.decision, evidence: j.evidence };
+  $('#out').innerHTML = `
+    <span class="badge ${j.decision}">${j.decision}</span> <span class="muted">${ms} ms</span>
+    <div class="chips">${j.evidence.map((e) => `<span class="chip">${esc(e)}</span>`).join('')}</div>
+    <p class="reason">${esc(j.reasoning || '')}</p>
+    <div class="docs">${docs}</div>
+    <p class="muted" style="margin:14px 0 6px">Scored fields</p>
+    <pre>${esc(JSON.stringify(clean, null, 2))}</pre>`;
+}
+load(0);
+</script>
+</body>
+</html>

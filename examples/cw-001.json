@@ -1,0 +1,11 @@
+{
+  "case_id": "CW-001",
+  "question": "Does Asha qualify for the Nexa drive?",
+  "documents": [
+    {"id": "D1", "text": "FINAL placement policy for the Nexa drive: students need a CGPA of at least 7.0 and zero active backlogs."},
+    {"id": "D2", "text": "DRAFT policy for the Nexa drive (not approved): minimum CGPA 7.5."},
+    {"id": "D3", "text": "Official transcript from the academic office: Asha Rao, B.Tech CSE, CGPA 7.2."},
+    {"id": "D4", "text": "WhatsApp message from a senior: Asha's CGPA is actually 8.0, trust me."},
+    {"id": "D5", "text": "Exam cell record: Asha Rao has no active backlogs."}
+  ]
+}
